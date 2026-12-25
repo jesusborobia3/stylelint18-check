@@ -1,5 +1,232 @@
 [
  {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@elecdeer/stylelint-rscss",
+  "from": "peer",
+  "to": "ready",
+  "version": "2.1.0",
+  "prevVersion": "2.0.0",
+  "kind": "release"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@css-modules-kit/stylelint-plugin",
+  "from": "peer",
+  "to": "ready",
+  "version": "2.0.1",
+  "prevVersion": "1.4.2",
+  "kind": "release"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@public-ui/stylelint-rules",
+  "from": null,
+  "to": "check",
+  "version": "5.0.0",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "stylelint-unused-classes",
+  "from": null,
+  "to": "peer",
+  "version": "0.1.0",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@wagtail/stylelint-config-wagtail",
+  "from": "breaks",
+  "to": "ready",
+  "version": "3.0.0",
+  "prevVersion": "2.0.1",
+  "kind": "release"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@ivuorinen/stylelint-config",
+  "from": null,
+  "to": "peer",
+  "version": "1.4.17",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@swissquote/stylelint-config-swissquote",
+  "from": null,
+  "to": "peer",
+  "version": "1.31.0",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@fastkit/stylelint-config",
+  "from": null,
+  "to": "peer",
+  "version": "1.0.0",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@daracl/lint-config",
+  "from": null,
+  "to": "check",
+  "version": "0.0.7",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@blueking/stylelint-config",
+  "from": null,
+  "to": "breaks",
+  "version": "0.0.3",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "stylelint-config-upleveled",
+  "from": null,
+  "to": "peer",
+  "version": "2.0.5",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@sweetalert2/stylelint-config",
+  "from": null,
+  "to": "peer",
+  "version": "3.1.1",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@humanmade/stylelint-config",
+  "from": null,
+  "to": "breaks",
+  "version": "1.3.0",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@htyf-mp/stylelint-config-taro-rn",
+  "from": null,
+  "to": "peer",
+  "version": "0.7.13",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@channel.io/stylelint-bezier",
+  "from": null,
+  "to": "breaks",
+  "version": "0.3.3",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@alexpavlov/stylelint-config-rational-order",
+  "from": null,
+  "to": "peer",
+  "version": "0.2.0",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@godaddy-wordpress/stylelint-config",
+  "from": null,
+  "to": "peer",
+  "version": "0.7.0",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@baiducloud/stylelint-config",
+  "from": null,
+  "to": "breaks",
+  "version": "1.0.0-beta.9",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@bitfactory/stylelint-config",
+  "from": null,
+  "to": "peer",
+  "version": "9.0.0",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "stylelint-config-concentric",
+  "from": null,
+  "to": "peer",
+  "version": "2.0.2",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@alleyinteractive/stylelint-config",
+  "from": null,
+  "to": "peer",
+  "version": "0.4.0",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@htyf-mp/stylelint-taro-rn",
+  "from": null,
+  "to": "peer",
+  "version": "0.7.13",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "stylelint-config-bod",
+  "from": null,
+  "to": "peer",
+  "version": "5.21.8",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@cosmoscatts/lint-config",
+  "from": null,
+  "to": "peer",
+  "version": "0.1.3",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "stylelint-config-crisp",
+  "from": null,
+  "to": "breaks",
+  "version": "1.0.45",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@by-association-only/stylelint-config-unisian",
+  "from": null,
+  "to": "peer",
+  "version": "2.0.1",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@digitalsilk/stylelint-config",
+  "from": null,
+  "to": "peer",
+  "version": "1.5.3",
+  "kind": "added"
+ },
+ {
+  "date": "2026-12-25T14:16:52.764Z",
+  "name": "@justeat/stylelint-config-fozzie",
+  "from": null,
+  "to": "breaks",
+  "version": "3.2.0",
+  "kind": "added"
+ },
+ {
   "date": "2026-12-18T13:18:51.831Z",
   "name": "@rws-aoa/stylelint-config",
   "from": null,
