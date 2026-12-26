@@ -57,7 +57,7 @@ Each finding becomes an annotation on the line, and the job summary gets a Markd
 | breaks | `globbyOptions` / `--globby-options` keys other than the six tinyglobby supports |
 | breaks | `stylelint.config.ts` with `import { Config }` (needs `import type`), `enum` or `namespace` |
 | breaks | CLI: `--fix lax`, `--aei`/`--mw`/… aliases, camelCase flags, `--cache=false`, `-c=file` |
-| breaks | Node.js below 22.22.2 / 24.15.0, or 23.x / 25.x, in `.nvmrc`, `.node-version`, `setup-node`, a CI matrix or a `FROM node:` line |
+| breaks | Unsupported Node.js pins in `.nvmrc`, `.node-version`, `.tool-versions`, `volta.node`, `setup-node`, a CI matrix or a `FROM node:` line. Also flags `engines.node` if it excludes every supported version (22.22.2+ on 22.x, 24.15.0+ on 24.x, or ≥26). |
 | breaks | your package's `peerDependencies.stylelint` doesn't include 18 |
 | breaks | an installed plugin/config whose peer range doesn't include 18 |
 | changes silently | `context.fix` in rule code (ignored when the rule already passes a `fix` callback and keeps `context.fix` only as a fallback) |

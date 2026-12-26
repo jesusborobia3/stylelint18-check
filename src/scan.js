@@ -2,13 +2,14 @@
 const fs = require('fs');
 const path = require('path');
 const { RULES, ALIASES, GLOBBY_OK } = require('./rules');
-const { satisfies } = require('./semver');
+const { satisfies, intersects } = require('./semver');
 
 const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', 'coverage', 'vendor', '.next', '.nuxt', 'out']);
 const CONFIG_RE = /^(\.stylelintrc(\.(json|ya?ml|js|cjs|mjs|ts|mts|cts))?|stylelint\.config\.(js|cjs|mjs|ts|mts|cts))$/;
 const CODE_RE = /\.(js|cjs|mjs|ts|cts|mts)$/;
 const CMD_FILE_RE = /^(package\.json|Makefile|justfile|Dockerfile|\.lintstagedrc(\..+)?|lint-staged\.config\.(js|cjs|mjs)|.*\.sh)$/;
 const STYLELINT_TARGETS = ['18.0.0', '18.2.0'];
+const NODE_RANGE = '^22.22.2 || ^24.15.0 || >=26';
 
 function walk(root, out = [], depth = 0) {
   let st;
@@ -339,6 +340,15 @@ function scanNode(c, file, text, base) {
     if (nodeVersionBad(v)) c.add('node-version', file, text, 0, v);
     return;
   }
+  if (base === '.tool-versions') {
+    const node = /^[ \t]*node(?:js)?[ \t]+([^#\r\n]+)/gm;
+    while ((m = node.exec(text))) {
+      for (const v of m[1].trim().split(/\s+/)) {
+        if (nodeVersionBad(v)) c.add('node-version', file, text, m.index, v);
+      }
+    }
+    return;
+  }
   if (/\.ya?ml$/.test(base)) {
     const nv = /node-version\s*:\s*(\[[^\]\n]*\]|[^\n#]+)/g;
     while ((m = nv.exec(text))) {
@@ -389,8 +399,15 @@ function scanPackageJson(c, file, text, root, opts) {
       scanConfigText(c, file, pad + text.slice(open, j + 1), { isConfigFile: true });
     }
   }
-  if (pj.engines && pj.engines.node && /stylelint/.test(pj.name || '')) {
-    // A plugin's own engines field is informational only; users' runtime is checked elsewhere.
+  if (c.enabled('node-version')) {
+    const pin = pj.volta?.node;
+    const range = pj.engines?.node;
+    if (typeof pin === 'string' && nodeVersionBad(pin)) {
+      c.add('node-version', file, text, findKeyIndex(text, 'volta', 'node'), pin);
+    }
+    if (typeof range === 'string' && !intersects(range, NODE_RANGE)) {
+      c.add('node-version', file, text, findKeyIndex(text, 'engines', 'node'), range);
+    }
   }
   if (opts.deps !== false && (c.enabled('dep-peer') || c.enabled('dep-code'))) scanDeps(c, file, text, pj, root);
   return pj;
@@ -451,7 +468,7 @@ function scan(target, opts = {}) {
     const isConfig = CONFIG_RE.test(base);
     const isCode = CODE_RE.test(base);
     const isCmd = CMD_FILE_RE.test(base) || inWorkflows;
-    const isNode = base === '.nvmrc' || base === '.node-version' || base === 'Dockerfile' || inWorkflows;
+    const isNode = base === '.nvmrc' || base === '.node-version' || base === '.tool-versions' || base === 'Dockerfile' || inWorkflows;
     if (!isConfig && !isCode && !isCmd && !isNode) continue;
     let text;
     try { text = fs.readFileSync(f, 'utf8'); } catch { continue; }

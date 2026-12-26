@@ -64,21 +64,39 @@ function test(c, v) {
   }
 }
 
+function constraints(alt) {
+  alt = alt.trim();
+  const hy = alt.match(/^(\S+)\s+-\s+(\S+)$/);
+  if (hy) {
+    const start = parse(hy[1]);
+    return start ? [['>=', lower(start)], ...expand('<=' + hy[2])] : [];
+  }
+  return alt.replace(/(>=|<=|>|<|=|\^|~>?)\s+/g, '$1').split(/\s+/).filter(Boolean).flatMap(expand);
+}
+
 function satisfies(range, version) {
   if (range === undefined || range === null) return true;
   const v = lower(parse(version));
-  return String(range).split('||').some((alt) => {
-    alt = alt.trim();
-    const hy = alt.match(/^(\S+)\s+-\s+(\S+)$/);
-    let cons;
-    if (hy) {
-      cons = [['>=', lower(parse(hy[1]))], ...expand('<=' + hy[2])];
-    } else {
-      const toks = alt.replace(/(>=|<=|>|<|=|\^|~>?)\s+/g, '$1').split(/\s+/).filter(Boolean);
-      cons = toks.flatMap(expand);
-    }
-    return cons.every((c) => test(c, v));
+  return String(range).split('||').some((alt) => constraints(alt).every((c) => test(c, v)));
+}
+
+// Two alternatives overlap if the lowest stable version allowed by their
+// lower bounds also satisfies every upper bound and exact pin.
+function intersects(left, right) {
+  const targets = right.split('||').map(constraints);
+  return left.split('||').some((alt) => {
+    const source = constraints(alt);
+    return targets.some((target) => {
+      const all = source.concat(target);
+      let min = { major: 0, minor: 0, patch: 0 };
+      for (const [op, v] of all) {
+        if (op === '<' || op === '<=') continue;
+        const bound = op === '>' ? { ...v, patch: v.patch + 1 } : v;
+        if (cmp(bound, min) > 0) min = bound;
+      }
+      return all.every((c) => test(c, min));
+    });
   });
 }
 
-module.exports = { satisfies, parse, cmp };
+module.exports = { satisfies, intersects, parse, cmp };
