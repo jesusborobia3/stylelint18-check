@@ -34,6 +34,18 @@ npx github:jesusborobia3/stylelint18-check --rule cli-fix-space --rule cli-alias
 npx github:jesusborobia3/stylelint18-check --rule=-node-version
 ```
 
+## Upgrade order
+
+1. **Node.js first.** For example, run `nvm install 24` and `nvm use 24`.
+   Check `node --version` (at least 24.15.0 on the 24.x line) and update CI too.
+2. **Plugins and shared configs next.** For each `dep-peer` finding, look for a
+   release whose peer range covers both your current Stylelint and 18.
+   For example, if you use `stylelint-order` on Stylelint 17, check
+   `npm view stylelint-order@9 peerDependencies.stylelint`, then run
+   `npm install -D stylelint-order@9`.
+3. **Stylelint last.** Run `npm install -D stylelint@18`, then run your usual
+   lint command and check the results before using `--fix`.
+
 ## GitHub Action
 
 ```yaml
