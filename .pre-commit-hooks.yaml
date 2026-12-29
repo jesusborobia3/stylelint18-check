@@ -1,0 +1,7 @@
+- id: stylelint18-check
+  name: Check Stylelint 18 compatibility
+  entry: stylelint18-check
+  language: node
+  args: [--fail-on, error]
+  pass_filenames: false
+  always_run: true

@@ -104,6 +104,19 @@ Browse it at **https://jesusborobia3.github.io/stylelint18-check/**: one row per
 
 Text and light structure matching, no parsing of your CSS and no network. Comments are blanked before plugin code is scanned, so a JSDoc `import('postcss')` type isn't reported. Peer ranges are checked against 18.0.0 and 18.2.0 with a small semver implementation that the tests compare with `semver` 7.
 
+## pre-commit
+
+Add this entry under `repos:` in `.pre-commit-config.yaml`, replacing the revision with a commit that contains the hook:
+
+```yaml
+  - repo: https://github.com/jesusborobia3/stylelint18-check
+    rev: <commit-sha>
+    hooks:
+      - id: stylelint18-check
+```
+
+The hook scans the project once per commit, without passing staged filenames as paths. It blocks breaking changes by default. Set `args: [--fail-on, silent]` to also block silent changes.
+
 ## Contributing
 
 Issues and PRs welcome, especially false positives with a minimal example. `npm test` runs the tests (Node ≥ 18, no install needed).
