@@ -127,6 +127,7 @@ ${pkgs.map(row).join('\n')}
 function apply(){var t=q.value.trim().toLowerCase(),kv=k.value;rows.forEach(function(r){r.hidden=!((f==='all'||r.dataset.v===f)&&(kv==='all'||r.dataset.k===kv)&&(!t||r.dataset.name.indexOf(t)>=0));});bs.forEach(function(b){b.className=b.dataset.f===f?'on':'';});}
 bs.forEach(function(b){b.onclick=function(){f=b.dataset.f;apply();};});q.oninput=apply;k.onchange=apply;apply();})();
 </script>
+<script data-goatcounter="https://jesusbs14.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
 `;
 }
