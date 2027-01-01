@@ -1,5 +1,229 @@
 [
  {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@deephaven/stylelint-config",
+  "from": null,
+  "to": "peer",
+  "version": "1.1.0",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@mikey-pro/stylelint-config",
+  "from": null,
+  "to": "peer",
+  "version": "10.4.2",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@kumodocs/stylelint-copyright",
+  "from": null,
+  "to": "silent",
+  "version": "0.8.0",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@razorwind/stylelint",
+  "from": null,
+  "to": "peer",
+  "version": "0.0.46",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@captive/stylelint-config",
+  "from": null,
+  "to": "peer",
+  "version": "3.1.0",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@ama-styling/stylelint-plugin",
+  "from": null,
+  "to": "peer",
+  "version": "15.3.6",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@application-kit/stylelint-config",
+  "from": null,
+  "to": "check",
+  "version": "16.0.0",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@alifd/stylelint-config-next",
+  "from": null,
+  "to": "peer",
+  "version": "1.0.0",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "stylelint-config-kyt",
+  "from": null,
+  "to": "peer",
+  "version": "1.4.7",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@pengzhanbo/stylelint-config",
+  "from": null,
+  "to": "peer",
+  "version": "2.15.4",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@titicaca/stylelint-config-triple",
+  "from": null,
+  "to": "peer",
+  "version": "1.4.1",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@looker/stylelint-config",
+  "from": null,
+  "to": "check",
+  "version": "1.5.19",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@linchpinagency/stylelint-config",
+  "from": null,
+  "to": "check",
+  "version": "1.0.0",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@maxmilton/stylelint-config",
+  "from": null,
+  "to": "peer",
+  "version": "0.4.4",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@tinkoff/stylelint-config",
+  "from": null,
+  "to": "breaks",
+  "version": "6.0.0",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@terminus/stylelint-config-frontend",
+  "from": null,
+  "to": "breaks",
+  "version": "1.3.2",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@acdh-oeaw/stylelint-config",
+  "from": null,
+  "to": "check",
+  "version": "5.0.0",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@vant/stylelint-config",
+  "from": null,
+  "to": "peer",
+  "version": "1.4.2",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "stylelint-config-booheefe",
+  "from": null,
+  "to": "peer",
+  "version": "1.0.8",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@fisker/stylelint-config",
+  "from": null,
+  "to": "check",
+  "version": "7.1.1",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@csstools/stylelint-no-invalid-at-import-rules-when-bundling",
+  "from": null,
+  "to": "peer",
+  "version": "5.0.1",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@isnotdefined/stylelint-plugin",
+  "from": null,
+  "to": "silent",
+  "version": "6.1.1",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@archoleat/stylelint-config-extended-scss",
+  "from": null,
+  "to": "peer",
+  "version": "1.11.12",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@ctrliq/quantic-stylelint-config",
+  "from": null,
+  "to": "peer",
+  "version": "1.18.0",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "stylelint-config-nick2bad4u",
+  "from": null,
+  "to": "peer",
+  "version": "4.0.1",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@sonicgarden/stylelint-config",
+  "from": null,
+  "to": "peer",
+  "version": "0.8.0",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@efficientcss/stylelint-config-ecss",
+  "from": null,
+  "to": "peer",
+  "version": "1.0.0-beta-14",
+  "kind": "added"
+ },
+ {
+  "date": "2027-01-01T15:20:24.634Z",
+  "name": "@mavrin/stylelint-declaration-use-css-custom-properties",
+  "from": null,
+  "to": "peer",
+  "version": "3.0.1",
+  "kind": "added"
+ },
+ {
   "date": "2026-12-27T19:41:10.319Z",
   "name": "@astral/stylelint-config-styled",
   "from": null,
